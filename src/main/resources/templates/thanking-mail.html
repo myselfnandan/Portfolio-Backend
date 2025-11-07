@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>Thanks for visiting</title>
+</head>
+
+<body style="margin:0;padding:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:#f4f6fb;">
+  <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="max-width:680px;margin:24px auto 40px;background:transparent;">
+    <tr>
+      <td align="center" style="padding:20px;">
+        <!-- Card -->
+        <table role="presentation" cellpadding="0" cellspacing="0" width="100%"
+          style="background: #ffffff; border-radius:16px; box-shadow:0 8px 30px rgba(20,30,60,0.08); overflow:hidden;">
+
+          <!-- Header / gradient banner -->
+          <tr>
+            <td
+              style="background:linear-gradient(90deg,#f97316 0%, #ec4899 50%, #8b5cf6 100%); padding:28px 24px; text-align:left;">
+              <h1 style="margin:0;color:#fff;font-size:20px;font-weight:700;letter-spacing:-0.2px;"
+                th:text="'Thanks for visiting my portfolio, ' + ${name}">
+                Thanks for visiting my portfolio, name
+              </h1>
+              <p style="margin:8px 0 0;color:rgba(255,255,255,0.9);font-size:14px;">
+                Your visit made my day - here's a quick note of appreciation.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Body -->
+          <tr>
+            <td style="padding:22px;">
+              <p style="margin:0 0 12px;color:#0f1724;font-size:15px;line-height:1.5;">
+                Hi <strong style="color:#0b1220" th:text="${name}">Visitor</strong>,
+              </p>
+
+              <p style="margin:0 0 14px;color:#334155;font-size:14px;line-height:1.6;">
+                Thanks for taking the time to explore my portfolio. I hope you found the projects and details useful -
+                I really appreciate your interest and curiosity.
+              </p>
+
+              <div
+                style="background:#f8fafc;border-left:4px solid #f97316;padding:12px 14px;border-radius:8px;margin:12px 0;">
+                <p style="margin:0;color:#0b1220;font-weight:600;font-size:14px;">What you can do next</p>
+                <ul style="margin:8px 0 0 18px;color:#475569;font-size:13px;line-height:1.5;">
+                  <li>Browse my latest projects and case studies.</li>
+                  <li>Follow me on LinkedIn for updates.</li>
+                  <li>If you have feedback or collaboration ideas - please reply!</li>
+                </ul>
+              </div>
+
+              <p style="margin:14px 0 18px;color:#334155;font-size:14px;">
+                If you prefer a direct conversation, just reply to this email - I'd love to hear from you.
+              </p>
+            </td>
+          </tr>
+
+          <!-- Footer -->
+          <tr>
+            <td
+              style="padding:18px 22px 26px;background:#fbfdff;border-top:1px solid rgba(10,20,40,0.04);">
+              <table role="presentation" width="100%">
+                <tr>
+                  <td style="vertical-align:middle;color:#475569;font-size:13px;">
+                    Sent with gratitude -
+                    <strong style="color:#0b1220" th:text="${fromName}">Nandan R</strong>
+                    <div style="margin-top:6px;color:#94a3b8;font-size:12px;">
+                      &copy; <span th:text="${year}">2025</span>
+                      <span th:text="${fromName}">Nandan R</span> - Built with React & Tailwind
+                    </div>
+                  </td>
+                  <td align="right" style="vertical-align:middle;">
+                    <a th:href="${portfolioUrl}" style="text-decoration:none;color:#f97316;font-size:13px;">Visit
+                      again</a>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+
+</html>
