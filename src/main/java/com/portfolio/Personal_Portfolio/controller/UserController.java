@@ -1,5 +1,7 @@
 package com.portfolio.Personal_Portfolio.controller;
 
+import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -55,20 +57,28 @@ public class UserController {
     }
   }
   
-  @PostMapping("/signIn")
-  public ResponseEntity<String> signInUser(@RequestBody SignInRB rb){
+ @PostMapping("/signIn")
+public ResponseEntity<?> signInUser(@RequestBody SignInRB rb) {
     String email = rb.getEmail();
     String password = rb.getPassword();
-    User response = cService.isValid(email, password);
-    if(response != null){
-      String token = jwtUtil.generateToken(response);
+
+    User user = cService.isValid(email, password);
+    if (user != null) {
+      String userRole = user.getUserType();
+      String name = user.getName();
+
+      String token = jwtUtil.generateToken(user);
+
       SignInResponseBody responseBody = new SignInResponseBody();
-      responseBody.setUser(response);
-      responseBody.setToken(token);
-      mailService.sendThankingMailToVisitor(response);
-      return new ResponseEntity<>("Token : "+token, HttpStatus.OK);
-    }else{
-      return new ResponseEntity<>("Invalid Credentials", HttpStatus.UNAUTHORIZED);
-    } 
-  }
+        responseBody.setToken(token);
+        responseBody.setRole(userRole);
+        responseBody.setName(name);
+        mailService.sendThankingMailToVisitor(user);
+
+        return ResponseEntity.ok(responseBody);
+    } else {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+        .body(Map.of("error", "Invalid Credentials"));
+    }
+}
 }
